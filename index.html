@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agas Store</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+text-align:center;
+padding:25px;
+font-size:28px;
+font-weight:bold;
+background:#020617;
+}
+
+.container{
+width:95%;
+max-width:650px;
+margin:auto;
+padding:20px;
+}
+
+.box{
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+h3{
+margin-bottom:10px;
+}
+
+.game-list{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.game{
+background:#334155;
+padding:14px;
+text-align:center;
+border-radius:10px;
+cursor:pointer;
+}
+
+.game.active{
+background:#f59e0b;
+color:black;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:none;
+border-radius:8px;
+}
+
+.diamond{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.diamond button{
+background:#334155;
+border:none;
+padding:14px;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+.diamond button.active{
+background:#f59e0b;
+color:black;
+}
+
+.summary{
+background:#020617;
+padding:10px;
+border-radius:8px;
+margin-top:10px;
+line-height:1.6;
+}
+
+.order{
+width:100%;
+padding:15px;
+background:#22c55e;
+border:none;
+border-radius:10px;
+margin-top:10px;
+font-size:16px;
+color:white;
+cursor:pointer;
+}
+
+.paybox{
+background:#020617;
+padding:10px;
+border-radius:8px;
+margin-top:10px;
+font-size:14px;
+line-height:1.7;
+}
+
+footer{
+text-align:center;
+padding:20px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>⚡ Agas Store</header>
+
+<div class="container">
+
+<div class="box">
+
+<h3>Pilih Game</h3>
+
+<div class="game-list">
+
+<div class="game active" onclick="pilihGame(this,'Free Fire')">🔥 Free Fire</div>
+<div class="game" onclick="pilihGame(this,'Mobile Legends')">⚔️ Mobile Legends</div>
+<div class="game" onclick="pilihGame(this,'PUBG Mobile')">🎯 PUBG Mobile</div>
+<div class="game" onclick="pilihGame(this,'Minecraft')">⛏️ Minecraft</div>
+
+</div>
+
+</div>
+
+<div class="box">
+
+<h3>Masukkan User ID</h3>
+
+<input id="userid" placeholder="Masukkan ID Game">
+
+</div>
+
+<div class="box">
+
+<h3>Pilih Diamond</h3>
+
+<div class="diamond">
+
+<button onclick="pilihDiamond(this,'5 Diamond','Rp1.500')">5 Diamond<br>Rp1.500</button>
+<button onclick="pilihDiamond(this,'12 Diamond','Rp3.000')">12 Diamond<br>Rp3.000</button>
+<button onclick="pilihDiamond(this,'50 Diamond','Rp15.000')">50 Diamond<br>Rp15.000</button>
+<button onclick="pilihDiamond(this,'70 Diamond','Rp20.000')">70 Diamond<br>Rp20.000</button>
+<button onclick="pilihDiamond(this,'100 Diamond','Rp28.000')">100 Diamond<br>Rp28.000</button>
+<button onclick="pilihDiamond(this,'140 Diamond','Rp38.000')">140 Diamond<br>Rp38.000</button>
+
+</div>
+
+<div class="summary" id="summary">
+Belum ada pesanan
+</div>
+
+</div>
+
+<div class="box">
+
+<h3>Metode Pembayaran</h3>
+
+<select id="pay">
+<option>DANA</option>
+<option>ShopeePay</option>
+<option>OVO</option>
+<option>Indomaret</option>
+</select>
+
+<div class="paybox">
+
+<b>Nomor Pembayaran</b><br><br>
+
+DANA : 081943205602<br>
+ShopeePay : 081943205602<br>
+OVO : 081943205602<br>
+Indomaret : sebutkan nomor 081943205602 di kasir
+
+</div>
+
+<button class="order" onclick="order()">
+Buat Pesanan
+</button>
+
+<button class="order"
+onclick="window.open('https://wa.me/6281943205602')">
+Kirim Bukti Pembayaran
+</button>
+
+</div>
+
+</div>
+
+<footer>
+Agas Store © 2026
+</footer>
+
+<script>
+
+let game="Free Fire"
+let diamond=""
+let harga=""
+
+function pilihGame(el,nama){
+
+game=nama
+
+document.querySelectorAll(".game")
+.forEach(e=>e.classList.remove("active"))
+
+el.classList.add("active")
+
+updateSummary()
+
+}
+
+function pilihDiamond(el,nama,h){
+
+diamond=nama
+harga=h
+
+document.querySelectorAll(".diamond button")
+.forEach(e=>e.classList.remove("active"))
+
+el.classList.add("active")
+
+updateSummary()
+
+}
+
+function updateSummary(){
+
+let id=document.getElementById("userid").value
+
+document.getElementById("summary").innerHTML=
+
+"Game: "+game+"<br>"+
+"ID: "+(id?id:"-")+"<br>"+
+"Diamond: "+(diamond?diamond:"-")+"<br>"+
+"Harga: "+(harga?harga:"-")
+
+}
+
+document.getElementById("userid")
+.addEventListener("input",updateSummary)
+
+function order(){
+
+let id=document.getElementById("userid").value
+
+if(id=="" || diamond==""){
+
+alert("Masukkan ID dan pilih diamond dulu!")
+
+return
+
+}
+
+alert("Pesanan berhasil dibuat! Silakan transfer ke nomor pembayaran lalu kirim bukti.")
+
+}
+
+</script>
+
+</body>
+  </html>
